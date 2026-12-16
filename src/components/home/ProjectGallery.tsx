@@ -37,14 +37,6 @@ export function ProjectGallery() {
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                 />
               </div>
-              <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <p className="font-semibold text-ink group-hover:text-brand">
-                  {photo.title}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-muted">
-                  {photo.caption}
-                </p>
-              </div>
             </Link>
           </motion.li>
         ))}
