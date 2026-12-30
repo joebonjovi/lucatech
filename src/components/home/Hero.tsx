@@ -63,12 +63,12 @@ export function Hero() {
             </Button>
             <span className="inline-flex">
               <Button
-                href="/#commercial"
+                href="/services"
                 size="lg"
                 variant="secondary"
                 className="border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
               >
-                Commercial Services
+                {siteConfig.cta.secondary}
               </Button>
             </span>
           </div>

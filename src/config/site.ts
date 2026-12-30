@@ -47,7 +47,7 @@ export const siteConfig = {
   },
   hero: {
     lead: "Local installation and support",
-    headline: "Technology for homes and businesses",
+    headline: "Making your home safer by making it smarter",
     supporting:
       "Security cameras, Wi-Fi, smart locks, and displays for homes, offices, storefronts, and managed properties.",
   },
