@@ -17,7 +17,7 @@ export function ProjectGallery() {
         align="center"
       />
 
-      <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+      <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 md:grid-cols-4">
         {projectPhotos.map((photo, index) => (
           <motion.li
             key={photo.src}
@@ -34,7 +34,7 @@ export function ProjectGallery() {
                   alt={photo.alt}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                  sizes="(min-width: 1152px) 270px, (min-width: 768px) 25vw, 50vw"
                 />
               </div>
             </Link>
