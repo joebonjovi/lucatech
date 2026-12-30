@@ -69,8 +69,8 @@ export const services: Service[] = [
     icon: "camera",
     images: [
       {
-        src: "/images/projects/exterior-install.png",
-        alt: "Luca Technologies installing outdoor home technology from a ladder",
+        src: "/images/projects/reolink-brick-dome-camera.jpg",
+        alt: "White dome security camera mounted on a brick wall",
       },
       {
         src: "/images/projects/exterior-install-close.png",
