@@ -41,7 +41,7 @@ export const siteConfig = {
     google: "#",
   },
   cta: {
-    primary: "Request a Free Consultation",
+    primary: "Get a Free Estimate",
     secondary: "Explore Our Services",
     contactHeading: "Tell Us About Your Project",
   },
