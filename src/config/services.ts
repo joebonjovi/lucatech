@@ -163,6 +163,12 @@ export const services: Service[] = [
     ],
     audience: "residential",
     icon: "integration",
+    images: [
+      {
+        src: "/images/projects/smart-thermostat-cover.jpg",
+        alt: "Wall-mounted smart thermostat displaying 75 degrees",
+      },
+    ],
     seo: {
       title:
         "Smart Home Installation & Automation in Doylestown, PA | Luca Technologies",
@@ -229,6 +235,16 @@ export const services: Service[] = [
     ],
     audience: "residential",
     icon: "theater",
+    images: [
+      {
+        src: "/images/projects/living-room-tv-soundbar.jpg",
+        alt: "Wall-mounted TV and soundbar above a white media cabinet",
+      },
+      {
+        src: "/images/projects/samsung-tv-soundbar.jpg",
+        alt: "Wall-mounted Samsung TV with a soundbar below",
+      },
+    ],
     seo: {
       title:
         "Home Theater Installation in Doylestown, PA | Luca Technologies",

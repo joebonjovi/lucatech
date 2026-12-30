@@ -19,7 +19,7 @@ export function Hero() {
         src="/images/hero-home.jpg"
         alt="Modern home with professionally installed smart security technology"
         fill
-        priority
+        preload
         className="object-cover object-[70%_center] sm:object-center"
         sizes="100vw"
       />
@@ -50,7 +50,7 @@ export function Hero() {
             <span className="block text-xl font-semibold leading-snug text-blue-300 sm:text-2xl lg:text-3xl">
               {siteConfig.hero.lead}
             </span>
-            <span className="mt-1.5 block text-[2.15rem] font-bold leading-[1.12] text-white sm:mt-2 sm:text-5xl lg:text-6xl">
+            <span className="mt-1.5 block text-balance text-[2.15rem] font-bold leading-[1.12] text-white sm:mt-2 sm:text-5xl lg:text-6xl">
               {siteConfig.hero.headline}
             </span>
           </h1>
@@ -61,16 +61,14 @@ export function Hero() {
             <Button href="/contact" size="lg" className="w-full sm:w-auto">
               {siteConfig.cta.primary}
             </Button>
-            <span className="inline-flex">
-              <Button
-                href="/services"
-                size="lg"
-                variant="secondary"
-                className="border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20"
-              >
-                {siteConfig.cta.secondary}
-              </Button>
-            </span>
+            <Button
+              href="/services"
+              size="lg"
+              variant="glass"
+              className="w-full sm:w-auto"
+            >
+              {siteConfig.cta.secondary}
+            </Button>
           </div>
           <ul className="mt-6 flex flex-wrap items-center justify-between gap-y-2 text-[11px] text-white/85 sm:mt-10 sm:justify-start sm:gap-x-6 sm:text-sm sm:text-white/70">
             {heroHighlights.map((item) => (

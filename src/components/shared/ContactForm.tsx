@@ -120,30 +120,6 @@ export function ContactForm() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Project type" htmlFor="project-type">
-          <select
-            id="project-type"
-            name="projectType"
-            className={inputClass() + " scroll-mt-28"}
-            defaultValue=""
-          >
-            <option value="">Select a project type</option>
-            <option value="Residential">Residential</option>
-            <option value="Commercial">Commercial</option>
-          </select>
-        </Field>
-        <Field label="Business or organization (optional)" htmlFor="organization">
-          <input
-            id="organization"
-            name="organization"
-            autoComplete="organization"
-            maxLength={200}
-            className={inputClass()}
-          />
-        </Field>
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Name" htmlFor="name" required error={hasError("name")}>
           <input
             id="name"
@@ -190,6 +166,30 @@ export function ContactForm() {
             required
             autoComplete="postal-code"
             className={inputClass(hasError("location"))}
+          />
+        </Field>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field label="Project type" htmlFor="project-type">
+          <select
+            id="project-type"
+            name="projectType"
+            className={inputClass()}
+            defaultValue=""
+          >
+            <option value="">Select a project type</option>
+            <option value="Residential">Residential</option>
+            <option value="Commercial">Commercial</option>
+          </select>
+        </Field>
+        <Field label="Business or organization (optional)" htmlFor="organization">
+          <input
+            id="organization"
+            name="organization"
+            autoComplete="organization"
+            maxLength={200}
+            className={inputClass()}
           />
         </Field>
       </div>
@@ -294,7 +294,7 @@ export function ContactForm() {
         className="w-full bg-brand text-white hover:bg-brand-dark"
         disabled={status === "submitting"}
       >
-        {status === "submitting" ? "Sending…" : "Request a quote"}
+        {status === "submitting" ? "Sending…" : siteConfig.cta.primary}
       </Button>
     </form>
   );

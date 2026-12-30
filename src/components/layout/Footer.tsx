@@ -34,7 +34,7 @@ export function Footer() {
           <h2 className="text-sm font-semibold uppercase tracking-wider text-white/50">
             Explore
           </h2>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-3 grid grid-cols-2 gap-x-6 lg:grid-cols-1">
             {footerNav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -70,8 +70,7 @@ export function Footer() {
             </li>
             <li className="pt-2 leading-relaxed">
               <span className="text-white/50">Hours: </span>
-              Weekdays {siteConfig.hours.weekdays}; Saturday{" "}
-              {siteConfig.hours.saturday}; Sunday {siteConfig.hours.sunday}
+              {siteConfig.hours.summary}
             </li>
           </ul>
           {socialLinks.length > 0 ? (

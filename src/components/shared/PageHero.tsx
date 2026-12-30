@@ -43,7 +43,7 @@ export function PageHero({
             </ol>
           </nav>
         ) : null}
-        <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+        <h1 className="max-w-3xl text-balance text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl sm:leading-tight lg:text-5xl lg:leading-tight">
           {title}
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:mt-4 sm:text-lg">
@@ -71,15 +71,16 @@ export function PageHero({
 
 export function CTABanner({
   title = siteConfig.cta.contactHeading,
-  description = "Share a few details about your home and goals. We will follow up to schedule a consultation.",
-  className,
+  description = "Share a few details about your home and goals. We will follow up with next steps and a free estimate.",
+  flush = false,
 }: {
   title?: string;
   description?: string;
-  className?: string;
+  /** Drop the top padding when the section above is also white. */
+  flush?: boolean;
 }) {
   return (
-    <section className={cn("py-16 sm:py-20", className)}>
+    <section className={cn("pb-16 sm:pb-20", !flush && "pt-16 sm:pt-20")}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink via-ink to-slate-800 px-5 py-8 text-white sm:px-10 sm:py-12">
           <div
@@ -106,8 +107,8 @@ export function CTABanner({
               <Button
                 href={siteConfig.phoneHref}
                 size="lg"
-                variant="secondary"
-                className="w-full border-white/20 bg-white/10 text-white hover:bg-white/20 sm:w-auto"
+                variant="glass"
+                className="w-full sm:w-auto"
               >
                 Call {siteConfig.phone}
               </Button>

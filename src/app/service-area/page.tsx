@@ -33,14 +33,14 @@ export default function ServiceAreaPage() {
           title={siteConfig.serviceAreaLabel}
           description="We install residential smart home security and technology throughout these communities. If your town is not listed, reach out — coverage may still be available."
         />
-        <div className="mt-10 grid gap-8 lg:grid-cols-2">
+        <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">
           <div className="rounded-3xl border border-border bg-surface p-6 sm:p-8">
             <h2 className="text-xl font-bold text-ink">Communities we serve</h2>
-            <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-2 gap-2">
               {serviceCities.map((city) => (
                 <li
                   key={city.slug}
-                  className="rounded-xl border border-border bg-white px-4 py-3 text-sm font-medium text-ink"
+                  className="rounded-xl border border-border bg-white px-3 py-3 text-sm font-medium sm:px-4 text-ink"
                 >
                   {city.name}
                 </li>
@@ -50,7 +50,7 @@ export default function ServiceAreaPage() {
           <div className="rounded-3xl border border-border bg-white p-6 sm:p-8 shadow-sm">
             <h2 className="text-xl font-bold text-ink">ZIP codes</h2>
             <p className="mt-2 text-sm text-muted">
-              Include your ZIP code when you request a consultation so we can
+              Include your ZIP code when you request an estimate so we can
               confirm coverage for your home.
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
@@ -66,12 +66,12 @@ export default function ServiceAreaPage() {
             <p className="mt-6 text-sm leading-relaxed text-muted">
               Looking for security camera installation near you, video doorbell
               setup, or mesh Wi-Fi help in the Doylestown area? Request a free
-              consultation and include your ZIP code so we can confirm coverage.
+              estimate and include your ZIP code so we can confirm coverage.
             </p>
           </div>
         </div>
       </Section>
-      <CTABanner />
+      <CTABanner flush />
     </>
   );
 }

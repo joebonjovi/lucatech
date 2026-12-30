@@ -47,8 +47,8 @@ export function FeaturedCameras() {
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-brand">
             Featured service
           </p>
-          <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">
-            See What Matters, From Anywhere
+          <h2 className="text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-4xl">
+            See what matters, from anywhere
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
             {featuredService.longDescription}

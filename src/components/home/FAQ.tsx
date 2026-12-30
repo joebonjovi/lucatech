@@ -14,7 +14,7 @@ export function FAQ() {
         align="center"
       />
       <div className="mx-auto mt-8 max-w-3xl sm:mt-10">
-        <FAQAccordion items={faqs.slice(0, 5)} />
+        <FAQAccordion items={faqs} />
       </div>
     </Section>
   );

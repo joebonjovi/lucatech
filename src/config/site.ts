@@ -10,7 +10,7 @@ export const siteConfig = {
   tagline:
     "Security cameras, Wi-Fi, and technology installation for homes and businesses in Doylestown, PA and across Bucks and Montgomery counties.",
   shortDescription:
-    "Security and technology installation for homes and businesses",
+    "Security and technology installation for homes and businesses.",
   phone: "445-205-4958",
   phoneHref: "tel:+14452054958",
   email: "jluca@jgltechnologies.com",
@@ -33,6 +33,7 @@ export const siteConfig = {
     weekdays: "By appointment",
     saturday: "By appointment",
     sunday: "Closed",
+    summary: "Monday–Saturday by appointment, closed Sunday",
     schema: ["Mo-Sa ByAppointment"],
   },
   social: {
@@ -43,7 +44,7 @@ export const siteConfig = {
   cta: {
     primary: "Get a Free Estimate",
     secondary: "Explore Our Services",
-    contactHeading: "Tell Us About Your Project",
+    contactHeading: "Tell us about your project",
   },
   hero: {
     lead: "Local installation and support",

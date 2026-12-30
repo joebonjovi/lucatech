@@ -50,7 +50,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <Tag className="text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[2.75rem] lg:leading-tight">
+      <Tag className="text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[2.75rem] lg:leading-tight">
         {title}
       </Tag>
       {description ? (

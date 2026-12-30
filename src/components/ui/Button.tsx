@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "outline";
+type Variant = "primary" | "secondary" | "ghost" | "outline" | "glass";
 type Size = "md" | "lg" | "sm";
 
 const variants: Record<Variant, string> = {
@@ -13,6 +13,8 @@ const variants: Record<Variant, string> = {
   ghost: "bg-transparent text-ink hover:bg-surface focus-visible:ring-brand",
   outline:
     "bg-transparent text-brand border border-brand/30 hover:bg-brand-soft focus-visible:ring-brand",
+  glass:
+    "border border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 focus-visible:ring-white",
 };
 
 const sizes: Record<Size, string> = {

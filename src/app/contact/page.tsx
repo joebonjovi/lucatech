@@ -7,9 +7,9 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
-    "Contact | Free Consultation in Doylestown, PA | Luca Technologies",
+    "Contact | Free Estimate in Doylestown, PA | Luca Technologies",
   description:
-    "Tell us about your home or business technology project in Doylestown, PA or a surrounding community. Request a free consultation for security cameras, doorbells, smart locks, Wi-Fi, and more.",
+    "Tell us about your home or business technology project in Doylestown, PA or a surrounding community. Request a free estimate for security cameras, doorbells, smart locks, Wi-Fi, and more.",
   path: "/contact",
 });
 
@@ -18,7 +18,7 @@ export default function ContactPage() {
     <>
       <PageHero
         title={siteConfig.cta.contactHeading}
-        description="Request a quote for your home or business. For commercial projects, include the site location, your target timeline, and any access or scheduling requirements."
+        description="Request a free estimate for your home or business. For commercial projects, include the site location, your target timeline, and any access or scheduling requirements."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Contact" },
@@ -69,7 +69,14 @@ export default function ContactPage() {
             <p className="text-sm leading-relaxed text-muted">
               Photos of doors, camera locations, networking closets, or problem
               areas help us prepare. After you submit the form, you can email
-              images to {siteConfig.email}.
+              images to{" "}
+              <a
+                href={siteConfig.emailHref}
+                className="font-medium text-brand hover:underline"
+              >
+                {siteConfig.email}
+              </a>
+              .
             </p>
           </aside>
         </div>

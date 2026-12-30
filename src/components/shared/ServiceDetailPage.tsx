@@ -15,6 +15,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+const goodFitFor = [
+  "Homeowners who want professional placement and clean installs",
+  "New homeowners setting up connected security and Wi-Fi",
+  "Families improving visibility at entrances, garages, and driveways",
+  "Customers who purchased devices and need expert setup",
+];
+
 export function buildServiceMetadata(service: Service): Metadata {
   return buildPageMetadata({
     title: service.seo.title,
@@ -109,7 +116,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
                       height={900}
                       className="h-full w-full object-cover"
                       sizes="(min-width: 1024px) 40vw, 100vw"
-                      priority={index === 0}
+                      preload={index === 0}
                     />
                   </div>
                 ))}
@@ -119,19 +126,23 @@ export function ServiceDetailPage({ service }: { service: Service }) {
             <div className="rounded-3xl border border-border bg-gradient-to-br from-brand-soft to-white p-6 sm:p-8">
               <h2 className="text-xl font-bold text-ink">Good fit for</h2>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
-                <li>
-                  Homeowners who want professional placement and clean installs
-                </li>
-                <li>
-                  New homeowners setting up connected security and Wi-Fi
-                </li>
-                <li>
-                  Families improving visibility at entrances, garages, and
-                  driveways
-                </li>
-                <li>
-                  Customers who purchased devices and need expert setup
-                </li>
+                {goodFitFor.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <svg
+                      viewBox="0 0 20 20"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-brand"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden
+                    >
+                      <path d="M4.5 10.5 8 14l7.5-8" />
+                    </svg>
+                    {item}
+                  </li>
+                ))}
               </ul>
               <p className="mt-6 text-sm text-muted">
                 Based in {primaryCity.label} and proudly serving{" "}
@@ -148,7 +159,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
           </aside>
         </div>
       </Section>
-      <CTABanner />
+      <CTABanner flush />
     </>
   );
 }

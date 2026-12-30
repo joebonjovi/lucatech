@@ -22,9 +22,12 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
+  // Close the mobile menu whenever the route changes (including browser back).
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -64,7 +67,7 @@ export function Header() {
               width={siteConfig.logo.width}
               height={siteConfig.logo.height}
               className="h-9 w-auto sm:h-12"
-              priority
+              preload
             />
           </Link>
 
@@ -221,9 +224,12 @@ export function Header() {
               </nav>
 
               <div className="border-t border-border bg-surface px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-                <Button href="/contact" className="w-full" size="lg">
-                  {siteConfig.cta.primary}
-                </Button>
+                {/* Also closes the menu when already on the contact page. */}
+                <div onClick={() => setOpen(false)}>
+                  <Button href="/contact" className="w-full" size="lg">
+                    {siteConfig.cta.primary}
+                  </Button>
+                </div>
                 <a
                   href={siteConfig.phoneHref}
                   className="mt-3 block text-center text-sm font-medium text-muted"

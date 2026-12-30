@@ -42,7 +42,7 @@ export default function AboutPage() {
               {siteConfig.serviceAreaLabel}.
             </p>
           </div>
-          <div className="rounded-3xl border border-border bg-surface p-6 sm:p-8">
+          <div className="self-start rounded-3xl border border-border bg-surface p-6 sm:p-8">
             <h2 className="text-xl font-bold text-ink">What we stand for</h2>
             <ul className="mt-5 space-y-3">
               {whyChoose.map((item) => (

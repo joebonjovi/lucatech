@@ -26,19 +26,18 @@ export function ServiceCard({ service }: { service: Service }) {
             sizes="(min-width: 1280px) 25vw, (min-width: 640px) 45vw, 100vw"
           />
         </div>
-      ) : null}
-
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        {!cover ? (
+      ) : (
+        <div className="flex aspect-[16/10] items-center justify-center bg-gradient-to-br from-brand-soft to-surface">
           <ServiceIcon
             name={service.icon}
-            className="transition-colors duration-300 group-hover:bg-brand group-hover:text-white"
+            className="h-20 w-20 rounded-2xl bg-white shadow-sm transition-colors duration-300 group-hover:bg-brand group-hover:text-white [&>svg]:h-10 [&>svg]:w-10"
           />
-        ) : null}
+        </div>
+      )}
+
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3
-          className={`text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-brand sm:text-xl ${
-            cover ? "" : "mt-5"
-          }`}
+          className="text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-brand sm:text-xl"
         >
           {service.title}
         </h3>

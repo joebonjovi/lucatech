@@ -25,7 +25,7 @@ export default function ServicesPage() {
         ]}
       />
       <Section>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {residentialServices.map((service) => (
             <div key={service.id} id={service.slug}>
               <ServiceCard service={service} />
@@ -33,7 +33,7 @@ export default function ServicesPage() {
           ))}
         </div>
       </Section>
-      <CTABanner />
+      <CTABanner flush />
     </>
   );
 }

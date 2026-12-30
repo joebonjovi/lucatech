@@ -12,29 +12,29 @@ export function ProjectGallery() {
     <Section id="projects" tone="surface">
       <SectionHeading
         eyebrow="On the job"
-        title="Real installs. Real homes and businesses."
+        title={"Real installs. Real\u00a0homes and\u00a0businesses."}
         description="A look at recent Luca Technologies work — doorbells, cameras, networking, and connected devices installed with care."
         align="center"
       />
 
-      <ul className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+      <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
         {projectPhotos.map((photo, index) => (
           <motion.li
             key={photo.src}
             {...fadeUp}
-            transition={staggerDelay(index % 3)}
+            transition={staggerDelay(index % 4)}
           >
             <Link
               href={photo.href}
               className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-brand/30 hover:shadow-md"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+              <div className="relative aspect-square overflow-hidden bg-surface">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                 />
               </div>
             </Link>

@@ -63,7 +63,7 @@ export function ServiceAreaPreview() {
               {siteConfig.address.locality}, {siteConfig.address.region}
             </span>
           </span>
-          {serviceCities.slice(0, 6).map((city, index) => {
+          {serviceCities.slice(1, 7).map((city, index) => {
             const positions = [
               { top: "12%", left: "30%" },
               { top: "24%", left: "72%" },
