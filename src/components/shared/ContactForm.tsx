@@ -7,6 +7,65 @@ import { FormEvent, useState, type ReactNode } from "react";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+type ContactPayload = {
+  name: string;
+  phone: string;
+  email: string;
+  location: string;
+  serviceType: string;
+  preferredContact: string;
+  purchasedEquipment: boolean;
+  description: string;
+  company: string;
+  projectType: string;
+  organization: string;
+};
+
+type SendResult = { ok: boolean; error?: string; fields?: string[] };
+
+async function sendViaWeb3Forms(
+  accessKey: string,
+  payload: ContactPayload,
+): Promise<SendResult> {
+  // Bot honeypot: pretend it worked.
+  if (payload.company.trim()) return { ok: true };
+
+  const res = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      access_key: accessKey,
+      subject: `New estimate request: ${payload.serviceType} — ${payload.name}`,
+      from_name: `${siteConfig.name} Website`,
+      name: payload.name,
+      phone: payload.phone,
+      // Web3Forms uses `email` as the reply-to address.
+      email: payload.email,
+      "Address/ZIP": payload.location,
+      Service: payload.serviceType,
+      "Preferred contact": payload.preferredContact || "Either",
+      "Already purchased equipment": payload.purchasedEquipment ? "Yes" : "No",
+      ...(payload.projectType && { "Project type": payload.projectType }),
+      ...(payload.organization && {
+        "Business or organization": payload.organization,
+      }),
+      message: payload.description,
+    }),
+  });
+  const result = (await res.json().catch(() => ({}))) as { success?: boolean };
+  return { ok: res.ok && result.success === true };
+}
+
+async function sendViaApi(payload: ContactPayload): Promise<SendResult> {
+  const res = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const result = (await res.json().catch(() => ({}))) as Omit<SendResult, "ok">;
+  return { ok: res.ok, error: result.error, fields: result.fields };
+}
+
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
@@ -19,7 +78,7 @@ export function ContactForm() {
     const form = event.currentTarget;
     const data = new FormData(form);
 
-    const payload = {
+    const payload: ContactPayload = {
       name: String(data.get("name") ?? ""),
       phone: String(data.get("phone") ?? ""),
       email: String(data.get("email") ?? ""),
@@ -38,18 +97,12 @@ export function ContactForm() {
     setFieldErrors([]);
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const accessKey: string = siteConfig.web3formsAccessKey;
+      const result = accessKey
+        ? await sendViaWeb3Forms(accessKey, payload)
+        : await sendViaApi(payload);
 
-      const result = (await res.json().catch(() => ({}))) as {
-        error?: string;
-        fields?: string[];
-      };
-
-      if (!res.ok) {
+      if (!result.ok) {
         setStatus("error");
         setFieldErrors(result.fields ?? []);
         setMessage(

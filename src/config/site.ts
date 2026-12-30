@@ -22,6 +22,11 @@ export const siteConfig = {
     height: 200,
     alt: "Luca Technologies",
   },
+  /**
+   * Web3Forms access key (public by design; it can only send mail to the inbox
+   * it was created for). While empty, the contact form uses `/api/contact`.
+   */
+  web3formsAccessKey: "",
   serviceAreaLabel: "Doylestown, PA and surrounding communities",
   address: {
     region: "PA",
