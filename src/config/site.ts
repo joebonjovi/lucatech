@@ -26,7 +26,7 @@ export const siteConfig = {
    * Web3Forms access key (public by design; it can only send mail to the inbox
    * it was created for). While empty, the contact form uses `/api/contact`.
    */
-  web3formsAccessKey: "",
+  web3formsAccessKey: "bf01ad90-6530-4420-b611-e100ca317aa6",
   serviceAreaLabel: "Doylestown, PA and surrounding communities",
   address: {
     region: "PA",

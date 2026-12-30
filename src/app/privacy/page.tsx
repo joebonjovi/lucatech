@@ -35,6 +35,11 @@ export default function PrivacyPage() {
             provide estimates, schedule work, and communicate about your project.
             We do not sell personal information.
           </p>
+          <p>
+            Messages sent through our contact form are delivered to our inbox by
+            Web3Forms, a third-party form service that processes the details you
+            submit.
+          </p>
           <h2 className="text-xl font-bold text-ink">Photos and project details</h2>
           <p>
             Project descriptions and photos help us understand your home and
@@ -46,7 +51,7 @@ export default function PrivacyPage() {
             Questions about this policy can be sent to {siteConfig.email} or by
             calling {siteConfig.phone}.
           </p>
-          <p className="text-sm">Last updated: July 23, 2026</p>
+          <p className="text-sm">Last updated: December 30, 2026</p>
         </div>
       </Section>
     </>

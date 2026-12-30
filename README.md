@@ -53,6 +53,10 @@ your host's dashboard for production.
 
 ## Contact form
 
+The form sends through [Web3Forms](https://web3forms.com) using the public `web3formsAccessKey`
+in `src/config/site.ts`; no environment variables are needed. If that key is empty, it falls
+back to the Resend API route described below.
+
 The contact form (`src/components/shared/ContactForm.tsx`) submits to the API route at
 `src/app/api/contact/route.ts`, which emails the submission via [Resend](https://resend.com).
 It includes required-field validation, a honeypot anti-spam field, and clear
