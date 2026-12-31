@@ -14,7 +14,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Home & Business Technology Installation in Doylestown, PA | ${siteConfig.name}`,
+  title: "Security Camera & Smart Home Installation in Doylestown, PA",
   description: siteConfig.tagline,
   path: "/",
 });
